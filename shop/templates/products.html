@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Shop</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+</head>
+<body class="bg-base-200 min-h-screen">
+
+<div class="navbar bg-base-100 shadow-sm px-8">
+    <div class="flex-1">
+        <a href="{% url 'products' %}" class="text-xl font-bold">Mini Shop</a>
+    </div>
+    <div class="flex-none">
+        <a href="{% url 'product_create' %}" class="btn btn-primary">
+            Добавить товар
+        </a>
+    </div>
+</div>
+
+<main class="max-w-6xl mx-auto p-8">
+    <h1 class="text-3xl font-bold mb-6">Все товары</h1>
+
+    {% if products %}
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for product in products %}
+                <div class="card bg-base-100 shadow-xl">
+                    {% if product.image_url %}
+                        <figure>
+                            <img
+                                src="{{ product.image_url }}"
+                                alt="{{ product.title }}"
+                                class="h-56 w-full object-cover"
+                            >
+                        </figure>
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h2 class="card-title">{{ product.title }}</h2>
+                        <p>{{ product.description|truncatechars:80 }}</p>
+                        <p class="text-xl font-bold">{{ product.price }} сом</p>
+
+                        <div class="card-actions justify-end">
+                            <a
+                                href="{% url 'product_detail' product.id %}"
+                                class="btn btn-outline btn-primary"
+                            >
+                                Подробнее
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert">
+            <span>Пока товаров нет. Добавьте первый товар.</span>
+        </div>
+    {% endif %}
+</main>
+
+</body>
+</html>

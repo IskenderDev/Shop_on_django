@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить товар</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+</head>
+<body class="bg-base-200 min-h-screen">
+
+<div class="navbar bg-base-100 shadow-sm px-8">
+    <div class="flex-1">
+        <a href="{% url 'products' %}" class="text-xl font-bold">Mini Shop</a>
+    </div>
+
+</div>
+
+<main class="max-w-xl mx-auto p-8">
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h1 class="text-3xl font-bold mb-4">Добавить товар</h1>
+
+            <form method="POST" class="space-y-4">
+                {% csrf_token %}
+
+                <div>
+                    <label class="label">
+                        <span class="label-text">Название товара</span>
+                    </label>
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Например: iPhone 15"
+                        class="input input-bordered w-full"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label class="label">
+                        <span class="label-text">Описание</span>
+                    </label>
+                    <textarea
+                        name="description"
+                        placeholder="Описание товара"
+                        class="textarea textarea-bordered w-full"
+                        required
+                    ></textarea>
+                </div>
+
+                <div>
+                    <label class="label">
+                        <span class="label-text">Цена</span>
+                    </label>
+                    <input
+                        type="number"
+                        name="price"
+                        placeholder="Например: 50000"
+                        class="input input-bordered w-full"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label class="label">
+                        <span class="label-text">Ссылка на картинку</span>
+                    </label>
+                    <input
+                        type="url"
+                        name="image_url"
+                        placeholder="https://example.com/image.jpg"
+                        class="input input-bordered w-full"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full">
+                    Добавить товар
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.title }}</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+</head>
+<body class="bg-base-200 min-h-screen">
+
+<div class="navbar bg-base-100 shadow-sm px-8">
+    <div class="flex-1">
+        <a href="{% url 'products' %}" class="text-xl font-bold">Mini Shop</a>
+    </div>
+    <div class="flex-none">
+        <a href="{% url 'products' %}" class="btn btn-ghost">
+            Назад
+        </a>
+    </div>
+</div>
+
+<main class="max-w-5xl mx-auto p-8">
+    <div class="card lg:card-side bg-base-100 shadow-xl">
+        {% if product.image_url %}
+            <figure class="lg:w-1/2">
+                <img
+                    src="{{ product.image_url }}"
+                    alt="{{ product.title }}"
+                    class="h-full w-full object-cover"
+                >
+            </figure>
+        {% endif %}
+
+        <div class="card-body">
+            <h1 class="card-title text-3xl">{{ product.title }}</h1>
+            <p class="text-base-content/70">{{ product.description }}</p>
+            <p class="text-2xl font-bold text-primary">{{ product.price }} сом</p>
+
+            <div class="card-actions justify-end">
+                <a href="{% url 'products' %}" class="btn btn-primary">
+                    Вернуться к товарам
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
